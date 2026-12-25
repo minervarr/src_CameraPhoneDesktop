@@ -1,0 +1,3 @@
+[submodule "libs/camera_without_blood"]
+	path = libs/camera_without_blood
+	url = https://github.com/minervarr/src_CameraWithoutBlood.git

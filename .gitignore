@@ -1,0 +1,52 @@
+# Build trees
+build/
+build-*/
+dist/
+
+# CMake / compilers
+compile_commands.json
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+.ninja_deps
+.ninja_log
+
+# Android / Gradle
+.gradle/
+.cxx/
+local.properties
+android/app/build/
+android/build/
+android/.gradle/
+android/.cxx/
+# Generated into the APK source set by CMake; the sources are the submodules.
+android/app/src/main/assets/fonts/
+android/app/src/main/assets/shaders/
+*.apk
+*.aab
+
+# Editors / OS
+.vs/
+.idea/
+*.user
+*.swp
+.DS_Store
+
+# Runtime state. The app writes logs/settings through stateDir(), not here,
+# but a desktop build launched from the tree may create these beside the exe.
+*.log
+phonecam-settings.json
+
+# The commit/push wrapper is a local tool, not a source artifact. Matrix Player
+# ignores its copy for the same reason; keep the downloaded binary out of git.
+/git_wrapper
+/git_wrapper.exe
+
+# Subagent / capture scratch
+.superpowers/
+ui-shots*/
+captures/
+
+# Keep the wrapper executable; do not commit build products.
+__pycache__/
+*.pyc
