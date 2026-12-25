@@ -12,10 +12,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-VK_URL="https://github.com/minervarr/src_VkCanvasLbLaw.git"
+VK_URL="https://github.com/minervarr/src-vulkan-canvas-engine.git"
 VK_PIN="d90c43f42bbea6a812e227918cd7e864c7535d3e"
 
-FONTS_URL="https://github.com/minervarr/fonts.git"
+FONTS_URL="https://github.com/minervarr/assets-fonts.git"
 FONTS_PIN="0bb1f804edfad37594de5cab2de0d36a7c85f8ef"
 
 
