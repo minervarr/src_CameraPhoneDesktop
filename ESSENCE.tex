@@ -1,0 +1,21 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[margin=2.2cm]{geometry}\usepackage{enumitem}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{ESSENCE of src\_Phonecam}\author{Doc\_Phonecam / Doc\_Minervarr}\date{2026-12-26}
+\begin{document}\maketitle
+\section*{What it is}
+Phonecam turns an Android phone into a webcam for a desktop computer (design in \code{doc\_Phonecam}). \textbf{Phase 1 has not started: there is no C++ code yet.} Today this repository only holds the future build helpers shared by every platform, the licence, and the declaration of the one bundled library.
+\section*{Inside (essential)}
+\begin{itemize}[nosep]
+\item \code{cmake/PhoneCamFonts.cmake}, \code{cmake/PhoneCamSlangc.cmake}: platform neutral CMake helpers (font allowlist, slangc resolution).
+\item \code{libs/src\_ProCamera}: submodule of \code{src\_ProCamera} (camera engine, formerly \code{camera\_without\_blood}); optional, post-v1. Folder named exactly like its repository.
+\item \code{LICENSE} (AGPL-3.0). When the code exists it will live at the root (no \code{core/} wrapper): protocol, sockets, media, settings, and the shared GUI (default boundary: the same GUI on desktop and phone), plus a top-level \code{CMakeLists.txt} that configures standalone.
+\end{itemize}
+\section*{Outside, and why}
+Build and run scripts (\code{scripts/linux/build.sh}, \code{scripts/android/build.sh}, \code{bootstrap.sh}, \code{check-pins.sh}, \code{run.sh}), the prototype and the tests are in \code{test\_Phonecam} (developer material). Documentation is in \code{doc\_Phonecam}. The Android Gradle project, packaging, \code{.desktop} files, Wayland glue and the Vulkan back-end glue are per platform: they will live in \code{src\_android\_Phonecam} / \code{src\_linux\_Phonecam}, created only when a real public application exists (none yet). The Vulkan canvas and font engine (\code{src\_VkCanvasLbLaw}, \code{src\_VulkanFontEngine}) will be bundled as submodules named like their repositories when Phase 1 starts; \code{test\_Phonecam/scripts/bootstrap.sh} records the pins.
+\section*{What each platform repo must provide}
+Entry point, build and run scripts, packaging, the window/camera/transport glue and (Android) the thin Java/Kotlin layer the platform forces; each contains \code{src\_Phonecam} as a submodule.
+\section*{How to embed}
+Add \code{src\_Phonecam} as a submodule, \code{add\_subdirectory} its root (once it has a \code{CMakeLists.txt}) and implement the glue above.
+\end{document}

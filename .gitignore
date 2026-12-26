@@ -50,3 +50,7 @@ captures/
 # Keep the wrapper executable; do not commit build products.
 __pycache__/
 *.pyc
+
+# clangd-ready: compilation database, cache and workspace config (never versioned)
+.clangd
+.cache/
